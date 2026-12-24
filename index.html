@@ -78,14 +78,14 @@ app.innerHTML=`<div>${s} · ${i+1}/${Q.length}</div><div class="bar"><span style
 [0,1,2,3].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement("button");b.textContent=o[n];b.onclick=()=>{a[i]=n;try{localStorage.yas=JSON.stringify(a)}catch(e){}show(i+1)};app.appendChild(b)});
 if(i){const b=document.createElement("button");b.textContent="↩️ السؤال اللي فات";b.onclick=()=>show(i-1);app.appendChild(b)}}
 const get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
-let sent=get("sent")==="1";
+let sent=get("sent2")==="1";
 const post=d=>fetch(WEB_APP_URL,{method:"POST",body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;return r});
 function end(){const c=[0,1,2,3].map(n=>a.filter(x=>x===n).length),r=[0,1,2,3].sort((x,y)=>c[y]-c[x]);
 if(!sent){app.innerHTML=`${CAT(1)}<h2>خلصتي! 🎉</h2><button class="big" id="send">ابعتي إجاباتي ليوسف وشوفي نتيجتك 💌</button><p id="msg"></p><button id="prev">↩️ السؤال اللي فات</button>`;
 prev.onclick=()=>show(Q.length-1);
-send.onclick=()=>{send.disabled=true;msg.textContent="بنبعت…";post({action:"submit",result:TYPES[r[0]][0],answers:Q.map((q,i)=>[q[1],q[2+a[i]]])}).then(()=>{sent=true;set("sent","1");end()}).catch(()=>{send.disabled=false;msg.textContent="ماوصلتش، اتأكدي من النت وجربي تاني 🥺"})};return}
+send.onclick=()=>{send.disabled=true;msg.textContent="بنبعت…";post({action:"submit",result:TYPES[r[0]][0],answers:Q.map((q,i)=>[q[1],q[2+a[i]]])}).then(x=>{if(x.locked){send.disabled=false;msg.textContent="لسه ماوصلتش ليوسف، قوليله يعمل reset وجربي تاني 🥺";return}sent=true;set("sent2","1");end()}).catch(()=>{send.disabled=false;msg.textContent="ماوصلتش، اتأكدي من النت وجربي تاني 🥺"})};return}
 app.innerHTML=`${CAT(1)}<h2>إنتي ${TYPES[r[0]][0]}</h2><p>${TYPES[r[0]][1]}</p><p>وفيكي كمان من ${TYPES[r[1]][0]}: ${TYPES[r[1]][1]}</p><br>${r.map(n=>`<div>${TYPES[n][0]} ${Math.round(c[n]/Q.length*100)}%</div><div class="bar"><span style="width:${c[n]/Q.length*100}%"></span></div>`).join("")}<p>(تحليل للهزار والتعارف، مش اختبار نفسي حقيقي 😹)</p><button class="big" id="redo">اطلبي من يوسف تعيدي تاني 🙏</button><p id="msg"></p>`;
-redo.onclick=()=>{redo.disabled=true;msg.textContent="ثانية…";post({action:"redo"}).then(x=>{if(x.approved){a=[];sent=false;set("yas","[]");set("sent","");home()}else{redo.disabled=false;msg.textContent="طلبك وصل ليوسف. لما يوافق، دوسي على الزرار تاني 💗"}}).catch(()=>{redo.disabled=false;msg.textContent="حصلت مشكلة، جربي تاني 🥺"})}}
+redo.onclick=()=>{redo.disabled=true;msg.textContent="ثانية…";post({action:"redo"}).then(x=>{if(x.approved){a=[];sent=false;set("yas","[]");set("sent2","");home()}else{redo.disabled=false;msg.textContent="طلبك وصل ليوسف. لما يوافق، دوسي على الزرار تاني 💗"}}).catch(()=>{redo.disabled=false;msg.textContent="حصلت مشكلة، جربي تاني 🥺"})}}
 "🌸💗✨🐾🎀🌷💕🌸🐱✨".match(/./gu).forEach((e,k)=>{const p=document.createElement("i");p.textContent=e;p.style.cssText=`left:${k*10}%;animation-duration:${9+k%4*3}s;animation-delay:-${k*2}s`;document.body.appendChild(p)});
 home();
 </script></body></html>
