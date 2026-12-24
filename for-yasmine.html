@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>لياسمين 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 22px/1.6 "Baloo Bhaijaan 2",sans-serif;color:#4a2341;background:linear-gradient(160deg,#ffe3ee,#e9ddff);min-height:100vh;display:grid;place-items:center;padding:18px;overflow-x:hidden}
+main{width:100%;max-width:620px;background:#fffafc;border:4px solid #ffb3cd;border-radius:36px;padding:24px;text-align:center;position:relative;z-index:1}
+h2{font-size:29px;margin:12px 0}
+button{font:inherit;width:100%;margin-top:12px;padding:13px 18px;border-radius:22px;border:3px solid #ffc7da;background:#fff;color:#4a2341;cursor:pointer}
+button:hover,button:focus-visible{background:#ffe3ee;border-color:#e85d8f;outline:0}
+.big{background:#c2336b;color:#fff;border-color:#c2336b;font-size:28px}.big:hover{background:#a92a5b}
+.bar{height:14px;background:#ffe3ee;border-radius:9px;overflow:hidden;margin:6px 0}.bar span{display:block;height:100%;background:#e85d8f}
+.cat{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.say{display:inline-block;background:#e9ddff;border-radius:20px;padding:4px 18px}
+i{position:fixed;bottom:-40px;font-style:normal;animation:up linear infinite;pointer-events:none}@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){i{display:none}.cat{animation:none}}
+</style></head><body><main id="app"></main><script>
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbz1CRBUrQTxo5nIm3kLX2QA2aPk3FCjWdiKhIDji-K3Ezl7AdeqqIeBqCE-2hsLyUr5yg/exec";
+// كل اختيار بالترتيب: 0 هدوء 🌙 ، 1 أمان 🛡️ ، 2 حنية 💗 ، 3 شقاوة 🎉
+const SECTIONS=[["🧠 شخصيتك",`
+يوم أجازة مثالي؟|سرير وهدوء|خطة مترتبة|قعدة مع حبايبي|خروجة مجنونة
+دخلتي مكان كله ناس غريبة؟|أستخبى في ركن|أدور على حد أعرفه|أبتسم للطيبين|خلال دقيقة صاحبتهم كلهم
+موبايلك رن فجأة؟|أسيبه يرن|مين وعايز إيه؟|لو حبيبي أرد فورًا|ألو يا عالم!
+لو كنتي مشروب؟|ينسون|قهوة مظبوطة|هوت شوكليت|حاجة ساقعة بتفور
+لو كنتي حيوان؟|قطة نايمة|بومة حكيمة|أرنوب محتاج حضن|قرد في فرح
+بتاخدي القرار إزاي؟|أفكر لوحدي|ورقة وقلم|قلبي يقول|حادي بادي
+قبل النوم دماغك؟|بتسرح بهدوء|بتراجع اليوم كله|بتفتكر كلمة حلوة|بتألف أفلام
+زحمة ودوشة؟|روحوني|فين المخرج؟|أمسك في إيد حد|الله! فرح
+أوضتك دلوقتي؟|كهفي المقدس|كل حاجة مكانها|فيها ذكريات|إعصار بس فاهماه
+سلاحك السري؟|السكوت|الذاكرة|البصة|لساني`],["💭 مشاعرك",`
+زعلتي، بيحصل إيه؟|أسكت|أستنى تفسير|أعيط وعايزة حضن|أقلبها نكد كوميدي
+"مفيش حاجة" معناها؟|سيبني شوية|اسأل تاني بجد|فيه وتعالى صالحني|فيه مصيبة يا حلو
+أكتر حاجة بتقلقك؟|إني أتخنق|إنك تمشي|إني مش كفاية|إن الأيام تبقى مملة
+مبسوطة أوي؟|أبتسم في سري|أخاف تروح|أحكي وأحضن|أرقص
+الغيرة عندك؟|بكتمها|محتاجة أطمن|بتوجعني|تحقيق رسمي
+أصعب حاجة تطلبيها؟|وقت لنفسي|تطمين|اهتمام|إني أغلط وتعديها
+بتعيطي من إيه؟|تعب متراكم|خذلان|كلمة حلوة|فيلم كرتون
+لما تقلقي محتاجة؟|هدوء|الحقيقة|حضن|حد يضحكني
+نفسك أشوف فيكي؟|عمقي|خوفي|طيبتي|جناني
+بتسامحي إزاي؟|بالوقت|لما أشوف تغيير|لما أحس بندمك|لما تضحكني`],["🎭 مواقف بينا",`
+اتأخرت في الرد؟|عادي|قلقت|وحشتني|باعتة ١٥ ستيكر
+اتخانقنا، أعمل إيه؟|سيبني وارجع|اعترف بغلطك|طبطب الأول|هزر بحساب
+نسيت مناسبة؟|هسكت|محتاجة أعرف ليه|هزعل أوي|ديونك زادت
+يومك كان وحش؟|مش عايزة كلام|قول أنا موجود|اسمعني للآخر|هات أكل
+لابسة حاجة جديدة؟|مش لازم تعليق|لاحظ بصدق|قول إني قمر|اعمل مغمى عليك
+بنختار ناكل إيه؟|أي حاجة هادية|المكان المضمون|اللي نفسك فيه|نجرب حاجة غريبة
+أنا مضغوط وساكت؟|أسيبك|أسألك بصراحة|أطبطب|أضحكك غصب عنك
+خروجتنا الحلوة؟|مشي هادي|كلام من القلب|صور وذكريات|ملاهي
+لو غلطت فيكي؟|مساحة|وعد بتنفيذ|اعتذار حنين|عقاب مضحك
+الرسالة اللي تفرحك؟|على مهلك أنا هنا|أنا مختارك|وحشتيني|بصي الميم ده`],["🛡️ الأمان والثقة",`
+الأمان يعني؟|محدش يضغطني|كلام زي الفعل|حضن صادق|أبقى على طبيعتي
+لو فيه ضغط من الأهل؟|محتاجة وقت أفكر|صارحني من بدري|طمنّي إحساسك إيه|نواجهها سوا بروح حلوة
+الثقة بترجع بإيه؟|من غير استعجال|وعود صغيرة تتنفذ|صبر وحنية|أيام حلوة جديدة
+متعملش تاني أبدًا؟|تضغطني|تقرر من غيري|تبعد فجأة|تبقى نكدي
+محتاجة مني دلوقتي؟|وقت|وضوح|اهتمام|تفرفشني
+لما تبعد بفتكر إني؟|أبعد أنا كمان|هتسيبني|زعلتك|مخطوفة منك فدية
+أحلامك محتاجة مني؟|متدخلش غير لما أطلب|خطة ودعم|تشجيع|مغامرة سوا
+بيتنا اللي نفسك فيه؟|هادي|مستقر|دافي|كله ضحك
+نحل المشاكل إزاي؟|كل واحد يهدى|قعدة صريحة|من غير صوت عالي|ماتش ورق الخاسر يصالح
+نفسك تسمعي؟|خدي وقتك|مش هقرر لوحدي|إنتي غالية|إنتي مجنونة وبحبك`],["🎁 هدايا ودلع",`
+هدية تكسبك؟|كتاب أو نوت|حاجة بتفكرك بوعد|جواب بخط الإيد|مفاجأة غريبة
+الورد؟|واحدة بسيطة|كل أسبوع في ميعاده|بوكيه وحضن|ورد يتاكل
+أحلى اهتمام؟|احترام مزاجي|تفتكر التفاصيل|تسأل أكلتي؟|تبعتلي ميمز
+فيلم سهرتنا؟|هادي|نهايته سعيدة|رومانسي|رعب وأمسك فيك
+أكل يصالحك؟|شوربة دافية|جبنة رومي على أي حاجة|شوكولاتة|بيتزا
+صورتنا الحلوة؟|من غير ما ناخد بالنا|مناسبة مهمة|حضن|وشوش غريبة
+تعلمني إيه؟|أسمع سكوتك|ألتزم|أعبر|أهزر صح
+كوبون هدية؟|ساعة هدوء|وعد مضمون|يوم دلع|طلب مجنون
+آخر سؤال: إحنا؟|محتاجين وقت|محتاجين أساس متين|محتاجين حنية|محتاجين نضحك تاني`]];
+const Q=SECTIONS.flatMap(([s,t])=>t.trim().split("\n").map(l=>[s,...l.split("|")]));
+const TYPES=[["🌙 الهادية العميقة","بتشحني طاقتك بالهدوء، وبتحسي كتير وبتتكلمي على مهلك."],["🛡️ حارسة الأمان","الصدق والأفعال عندك أهم من الكلام، ومحتاجة وضوح."],["💗 قلب الحنية","الاهتمام والتفاصيل والكلمة الحلوة بتفرق معاكي جدًا."],["🎉 ملكة الشقاوة","الضحك لغتك، وبتحبي الحياة يبقى فيها مفاجآت."]];
+const CAT=m=>`<svg class="cat" viewBox="0 0 120 100" width="140" aria-hidden="true"><path d="M20 50L18 8l30 20h24l30-20-2 42c8 62-88 62-80 0z" fill="#ffc7a1"/><g fill="#4a2341"><circle cx="43" cy="52" r="6"/><circle cx="77" cy="52" r="6"/></g><g fill="#ff8fb3"><circle cx="30" cy="66" r="7"/><circle cx="90" cy="66" r="7"/><path d="M54 62h12l-6 7z"/></g><path d="M${m?"48 72q12 16 24 0":"48 74q6 7 12 0q6 7 12 0"}" stroke="#4a2341" stroke-width="3" fill="none"/></svg>`;
+const SAY=["ممم… مثيرة للاهتمام 🧐","القطة بتسجل ملاحظات 📝","إجابة خطيرة 😹","كنت حاسس! 😌","يا سلاااام 💅","دكتور القطط موافق 🩺"];
+let a=[];try{a=JSON.parse(localStorage.yas||"[]")}catch(e){}
+const app=document.getElementById("app");
+function home(){app.innerHTML=`${CAT(1)}<h2>علشان نبدأ صفحه جديده عندي ليكي كام سؤال بسيطين جدا علشان افهمك اكتر واثبتلك في خلال الشهر دا اني قد وعدي</h2><button class="big" id="go" aria-label="ابدأي">💗</button>`;go.onclick=()=>show(a.length)}
+function show(i){if(i>=Q.length)return end();const[s,q,...o]=Q[i];
+app.innerHTML=`<div>${s} · ${i+1}/${Q.length}</div><div class="bar"><span style="width:${i/Q.length*100}%"></span></div>${CAT(i%2)}<br><span class="say">${i?SAY[i%SAY.length]:"ركزي بقى 😼"}</span><h2>${q}</h2>`;
+[0,1,2,3].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement("button");b.textContent=o[n];b.onclick=()=>{a[i]=n;try{localStorage.yas=JSON.stringify(a)}catch(e){}show(i+1)};app.appendChild(b)});
+if(i){const b=document.createElement("button");b.textContent="↩️ السؤال اللي فات";b.onclick=()=>show(i-1);app.appendChild(b)}}
+const get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
+let sent=get("sent")==="1";
+const post=d=>fetch(WEB_APP_URL,{method:"POST",body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;return r});
+function end(){const c=[0,1,2,3].map(n=>a.filter(x=>x===n).length),r=[0,1,2,3].sort((x,y)=>c[y]-c[x]);
+if(!sent){app.innerHTML=`${CAT(1)}<h2>خلصتي! 🎉</h2><button class="big" id="send">ابعتي إجاباتي ليوسف وشوفي نتيجتك 💌</button><p id="msg"></p><button id="prev">↩️ السؤال اللي فات</button>`;
+prev.onclick=()=>show(Q.length-1);
+send.onclick=()=>{send.disabled=true;msg.textContent="بنبعت…";post({action:"submit",result:TYPES[r[0]][0],answers:Q.map((q,i)=>[q[1],q[2+a[i]]])}).then(()=>{sent=true;set("sent","1");end()}).catch(()=>{send.disabled=false;msg.textContent="ماوصلتش، اتأكدي من النت وجربي تاني 🥺"})};return}
+app.innerHTML=`${CAT(1)}<h2>إنتي ${TYPES[r[0]][0]}</h2><p>${TYPES[r[0]][1]}</p><p>وفيكي كمان من ${TYPES[r[1]][0]}: ${TYPES[r[1]][1]}</p><br>${r.map(n=>`<div>${TYPES[n][0]} ${Math.round(c[n]/Q.length*100)}%</div><div class="bar"><span style="width:${c[n]/Q.length*100}%"></span></div>`).join("")}<p>(تحليل للهزار والتعارف، مش اختبار نفسي حقيقي 😹)</p><button class="big" id="redo">اطلبي من يوسف تعيدي تاني 🙏</button><p id="msg"></p>`;
+redo.onclick=()=>{redo.disabled=true;msg.textContent="ثانية…";post({action:"redo"}).then(x=>{if(x.approved){a=[];sent=false;set("yas","[]");set("sent","");home()}else{redo.disabled=false;msg.textContent="طلبك وصل ليوسف. لما يوافق، دوسي على الزرار تاني 💗"}}).catch(()=>{redo.disabled=false;msg.textContent="حصلت مشكلة، جربي تاني 🥺"})}}
+"🌸💗✨🐾🎀🌷💕🌸🐱✨".match(/./gu).forEach((e,k)=>{const p=document.createElement("i");p.textContent=e;p.style.cssText=`left:${k*10}%;animation-duration:${9+k%4*3}s;animation-delay:-${k*2}s`;document.body.appendChild(p)});
+home();
+</script></body></html>
