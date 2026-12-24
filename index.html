@@ -13,6 +13,7 @@ button:hover,button:focus-visible{background:#ffe3ee;border-color:#e85d8f;outlin
 .say{display:inline-block;background:#e9ddff;border-radius:20px;padding:4px 18px}
 i{position:fixed;bottom:-40px;font-style:normal;animation:up linear infinite;pointer-events:none}@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
 @media(prefers-reduced-motion:reduce){i{display:none}.cat{animation:none}}
+button.on{background:#ffd0e0;border-color:#c2336b}textarea{font:inherit;width:100%;margin-top:12px;padding:12px;border-radius:22px;border:3px solid #ffc7da}
 </style></head><body><main id="app"></main><script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbz1CRBUrQTxo5nIm3kLX2QA2aPk3FCjWdiKhIDji-K3Ezl7AdeqqIeBqCE-2hsLyUr5yg/exec";
 // كل اختيار بالترتيب: 0 هدوء 🌙 ، 1 أمان 🛡️ ، 2 حنية 💗 ، 3 شقاوة 🎉
@@ -73,18 +74,24 @@ const SAY=["ممم… مثيرة للاهتمام 🧐","القطة بتسجل �
 let a=[];try{a=JSON.parse(localStorage.yas||"[]")}catch(e){}
 const app=document.getElementById("app");
 function home(){app.innerHTML=`${CAT(1)}<h2>علشان نبدأ صفحه جديده عندي ليكي كام سؤال بسيطين جدا علشان افهمك اكتر واثبتلك في خلال الشهر دا اني قد وعدي</h2><button class="big" id="go" aria-label="ابدأي">💗</button>`;go.onclick=()=>show(a.length)}
-function show(i){if(i>=Q.length)return end();const[s,q,...o]=Q[i];
-app.innerHTML=`<div>${s} · ${i+1}/${Q.length}</div><div class="bar"><span style="width:${i/Q.length*100}%"></span></div>${CAT(i%2)}<br><span class="say">${i?SAY[i%SAY.length]:"ركزي بقى 😼"}</span><h2>${q}</h2>`;
-[0,1,2,3].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement("button");b.textContent=o[n];b.onclick=()=>{a[i]=n;try{localStorage.yas=JSON.stringify(a)}catch(e){}show(i+1)};app.appendChild(b)});
-if(i){const b=document.createElement("button");b.textContent="↩️ السؤال اللي فات";b.onclick=()=>show(i-1);app.appendChild(b)}}
+const save=()=>{try{localStorage.yas=JSON.stringify(a)}catch(e){}};
+a=a.map(v=>typeof v==="number"?{s:[v],t:""}:v);
+function show(i){if(i>=Q.length)return end();const[s,q,...o]=Q[i];const cur=a[i]||{s:[],t:""};
+app.innerHTML=`<div>${s} · ${i+1}/${Q.length}</div><div class="bar"><span style="width:${i/Q.length*100}%"></span></div>${CAT(i%2)}<br><span class="say">${i?SAY[i%SAY.length]:"ركزي بقى 😼"}</span><h2>${q}</h2><div>تقدري تختاري أكتر من إجابة</div><div id="opts"></div><textarea id="own" rows="2" placeholder="أو اكتبي بطريقتك ✍️"></textarea><button class="big" id="next">التالي 💗</button><p id="warn"></p>${i?'<button id="prev">↩️ السؤال اللي فات</button>':""}`;
+own.value=cur.t;
+const keep=()=>{if(cur.s.length||cur.t.trim()){a[i]=cur;save()}};
+[0,1,2,3].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement("button");const paint=()=>{const on=cur.s.includes(n);b.textContent=(on?"✅ ":"")+o[n];b.className=on?"on":"";b.setAttribute("aria-pressed",on)};paint();b.onclick=()=>{cur.s=cur.s.includes(n)?cur.s.filter(v=>v!==n):[...cur.s,n];paint();keep()};opts.appendChild(b)});
+own.oninput=()=>{cur.t=own.value;keep()};
+next.onclick=()=>{if(!cur.s.length&&!cur.t.trim()){warn.textContent="اختاري إجابة أو اكتبي واحدة 🥺";return}a[i]=cur;save();show(i+1)};
+if(i)prev.onclick=()=>show(i-1)}
 const get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
 let sent=get("sent2")==="1";
 const post=d=>fetch(WEB_APP_URL,{method:"POST",body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;return r});
-function end(){const c=[0,1,2,3].map(n=>a.filter(x=>x===n).length),r=[0,1,2,3].sort((x,y)=>c[y]-c[x]);
+function end(){const c=[0,1,2,3].map(n=>a.filter(x=>x.s.includes(n)).length),total=c.reduce((x,y)=>x+y,0)||1,r=[0,1,2,3].sort((x,y)=>c[y]-c[x]);
 if(!sent){app.innerHTML=`${CAT(1)}<h2>خلصتي! 🎉</h2><button class="big" id="send">ابعتي إجاباتي ليوسف وشوفي نتيجتك 💌</button><p id="msg"></p><button id="prev">↩️ السؤال اللي فات</button>`;
 prev.onclick=()=>show(Q.length-1);
-send.onclick=()=>{send.disabled=true;msg.textContent="بنبعت…";post({action:"submit",result:TYPES[r[0]][0],answers:Q.map((q,i)=>[q[1],q[2+a[i]]])}).then(x=>{if(x.locked){send.disabled=false;msg.textContent="لسه ماوصلتش ليوسف، قوليله يعمل reset وجربي تاني 🥺";return}sent=true;set("sent2","1");end()}).catch(()=>{send.disabled=false;msg.textContent="ماوصلتش، اتأكدي من النت وجربي تاني 🥺"})};return}
-app.innerHTML=`${CAT(1)}<h2>إنتي ${TYPES[r[0]][0]}</h2><p>${TYPES[r[0]][1]}</p><p>وفيكي كمان من ${TYPES[r[1]][0]}: ${TYPES[r[1]][1]}</p><br>${r.map(n=>`<div>${TYPES[n][0]} ${Math.round(c[n]/Q.length*100)}%</div><div class="bar"><span style="width:${c[n]/Q.length*100}%"></span></div>`).join("")}<p>(تحليل للهزار والتعارف، مش اختبار نفسي حقيقي 😹)</p><button class="big" id="redo">اطلبي من يوسف تعيدي تاني 🙏</button><p id="msg"></p>`;
+send.onclick=()=>{send.disabled=true;msg.textContent="بنبعت…";post({action:"submit",result:TYPES[r[0]][0],answers:Q.map((q,i)=>[q[1],[...a[i].s.map(n=>q[2+n]),a[i].t.trim()].filter(Boolean).join(" ، ")])}).then(x=>{if(x.locked){send.disabled=false;msg.textContent="لسه ماوصلتش ليوسف، قوليله يعمل reset وجربي تاني 🥺";return}sent=true;set("sent2","1");end()}).catch(()=>{send.disabled=false;msg.textContent="ماوصلتش، اتأكدي من النت وجربي تاني 🥺"})};return}
+app.innerHTML=`${CAT(1)}<h2>إنتي ${TYPES[r[0]][0]}</h2><p>${TYPES[r[0]][1]}</p><p>وفيكي كمان من ${TYPES[r[1]][0]}: ${TYPES[r[1]][1]}</p><br>${r.map(n=>`<div>${TYPES[n][0]} ${Math.round(c[n]/total*100)}%</div><div class="bar"><span style="width:${c[n]/total*100}%"></span></div>`).join("")}<p>(تحليل للهزار والتعارف، مش اختبار نفسي حقيقي 😹)</p><button class="big" id="redo">اطلبي من يوسف تعيدي تاني 🙏</button><p id="msg"></p>`;
 redo.onclick=()=>{redo.disabled=true;msg.textContent="ثانية…";post({action:"redo"}).then(x=>{if(x.approved){a=[];sent=false;set("yas","[]");set("sent2","");home()}else{redo.disabled=false;msg.textContent="طلبك وصل ليوسف. لما يوافق، دوسي على الزرار تاني 💗"}}).catch(()=>{redo.disabled=false;msg.textContent="حصلت مشكلة، جربي تاني 🥺"})}}
 "🌸💗✨🐾🎀🌷💕🌸🐱✨".match(/./gu).forEach((e,k)=>{const p=document.createElement("i");p.textContent=e;p.style.cssText=`left:${k*10}%;animation-duration:${9+k%4*3}s;animation-delay:-${k*2}s`;document.body.appendChild(p)});
 home();
